@@ -1,11 +1,11 @@
 ---
-description: The leadseal column type of each protobuf field type, and the database type that each dialect writes for it.
+description: The Cloudeko Schema column type of each protobuf field type, and the database type that each dialect writes for it.
 content_type: reference
 ---
 
 # Column types
 
-Each column has a leadseal column type, and each dialect writes it as a database type.
+Each column has a Cloudeko Schema column type, and each dialect writes it as a database type.
 To choose another type for a field, refer to [Column type options](column-type-options.md).
 
 ## Field types
@@ -77,7 +77,7 @@ The names of an enum and of its values have at most 63 characters, which is the 
 | ------------------------------------- | --------------------------------------------------------- | -------------------------------------------------- |
 | Add a value                           | `ADD VALUE`, at the place of the value in the enum        | The column accepts the value.                      |
 | Remove or reorder values              | The migration replaces the type and converts the columns. | The migration changes the column or its check.     |
-| Rename a value of a column of names   | `RENAME VALUE`, which renames the value in the rows too   | Leadseal stops with an error.                      |
+| Rename a value of a column of names   | `RENAME VALUE`, which renames the value in the rows too   | Cloudeko Schema stops with an error.                      |
 | Rename a value of a column of numbers | Nothing changes, because the rows hold the number.        | Nothing changes, because the rows hold the number. |
 
 A migration that removes a value fails if a row holds the value.
@@ -131,7 +131,7 @@ SQLite compares and sorts such columns as text.
 | Types that a key or an index cannot use | none       | `LONGTEXT`, `LONGBLOB`, `JSON` | `NVARCHAR(MAX)`, `VARBINARY(MAX)` | none   |
 
 A key or an index is a primary key, an index or a foreign key.
-Leadseal stops with an `UnsupportedChangeException` when a column breaks a limit of a dialect that you choose.
+Cloudeko Schema stops with an `UnsupportedChangeException` when a column breaks a limit of a dialect that you choose.
 
 ## Zero values
 

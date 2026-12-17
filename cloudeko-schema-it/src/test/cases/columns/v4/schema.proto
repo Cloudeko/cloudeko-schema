@@ -1,0 +1,13 @@
+syntax = "proto3";
+
+package columns.v4;
+
+import "cloudeko/schema/v1/options.proto";
+
+message Order {
+  option (cloudeko.schema.v1.table) = {name: "orders"};
+
+  int64 id = 1 [(cloudeko.schema.v1.column).primary_key = true];
+  string state = 2 [(cloudeko.schema.v1.column).text = {length: 20}];
+  optional string note = 3;
+}

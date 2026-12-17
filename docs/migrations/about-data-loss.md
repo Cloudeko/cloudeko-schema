@@ -1,23 +1,23 @@
 ---
-description: Leadseal drops the tables and columns that you remove and warns about them, and refuses a type change that can lose values.
+description: Cloudeko Schema drops the tables and columns that you remove and warns about them, and refuses a type change that can lose values.
 content_type: concept
 ---
 
 # About data loss
 
 Some changes delete data.
-Leadseal applies a change that deletes data your schema no longer has, and warns about it.
+Cloudeko Schema applies a change that deletes data your schema no longer has, and warns about it.
 It refuses a change that can lose values your schema still has, unless you allow unsafe changes.
 
 ## Drops
 
 When you remove a field, its column is dropped with its values.
 When you remove a table message, or its table option, the table is dropped with its rows.
-Removing them is the decision, so leadseal applies the drop.
+Removing them is the decision, so Cloudeko Schema applies the drop.
 
 Each drop also gives a warning:
 
-- The plugin prints a line for each drop, such as `leadseal: The migration 20261014070000 drops the column orders.note and its values.`
+- The plugin prints a line for each drop, such as `schema: The migration 20261014070000 drops the column orders.note and its values.`
 - The SQL file of each database starts with a comment for each drop, such as `-- Warning: drops the column orders.note and its values.`
 
 Review the warnings before you commit the migration.
@@ -38,7 +38,7 @@ That is a column type change to a type that holds fewer values: a shorter, small
 Examples are `text` to `text(20)`, a 64-bit integer to a 32-bit one, `decimal(12, 2)` to `decimal(12, 1)`, and text to an integer.
 Removing a value of an enum also gives the column a type that holds fewer values.
 
-Leadseal refuses an unsafe change, because the schema cannot tell what to do with a value that the new type cannot hold.
+Cloudeko Schema refuses an unsafe change, because the schema cannot tell what to do with a value that the new type cannot hold.
 A change to a type that holds every value, such as `text(20)` to `text`, is safe.
 
 The plugin option `allow_unsafe=true` applies unsafe changes, with a warning for each one.

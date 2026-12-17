@@ -1,0 +1,20 @@
+syntax = "proto3";
+
+package cloudeko.schema.invalid;
+
+import "cloudeko/schema/v1/options.proto";
+
+option java_multiple_files = true;
+option java_package = "dev.cloudeko.schema.protobuf.invalid.own";
+
+message TriggerOwn {
+  option (cloudeko.schema.v1.table) = {
+    trigger: {
+      name: "copy"
+      on: [EVENT_INSERT]
+      actions: [{insert: {message: "cloudeko.schema.invalid.TriggerOwn", values: [{key: "id" value: "id + 1"}]}}]
+    }
+  };
+
+  int64 id = 1 [(cloudeko.schema.v1.column).primary_key = true];
+}

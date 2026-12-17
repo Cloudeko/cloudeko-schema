@@ -2,14 +2,14 @@
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
   <modelVersion>4.0.0</modelVersion>
 
-  <groupId>dev.horizon</groupId>
-  <artifactId>leadseal-parent</artifactId>
-  <version>0.3.2-SNAPSHOT</version>
+  <groupId>dev.cloudeko</groupId>
+  <artifactId>cloudeko-schema-parent</artifactId>
+  <version>0.1.0-SNAPSHOT</version>
   <packaging>pom</packaging>
 
-  <name>Leadseal</name>
+  <name>Cloudeko Schema</name>
   <description>Generates versioned SQL migration files from protobuf messages.</description>
-  <url>https://github.com/zZHorizonZz/leadseal</url>
+  <url>https://github.com/cloudeko/cloudeko-schema</url>
 
   <licenses>
     <license>
@@ -19,9 +19,9 @@
   </licenses>
 
   <scm>
-    <connection>scm:git:https://github.com/zZHorizonZz/leadseal.git</connection>
-    <developerConnection>scm:git:git@github.com:zZHorizonZz/leadseal.git</developerConnection>
-    <url>https://github.com/zZHorizonZz/leadseal</url>
+    <connection>scm:git:https://github.com/cloudeko/cloudeko-schema.git</connection>
+    <developerConnection>scm:git:git@github.com:cloudeko/cloudeko-schema.git</developerConnection>
+    <url>https://github.com/cloudeko/cloudeko-schema</url>
     <tag>HEAD</tag>
   </scm>
 
@@ -29,24 +29,24 @@
     <repository>
       <id>github</id>
       <name>GitHub Packages</name>
-      <url>https://maven.pkg.github.com/zZHorizonZz/leadseal</url>
+      <url>https://maven.pkg.github.com/cloudeko/cloudeko-schema</url>
     </repository>
     <snapshotRepository>
       <id>github</id>
       <name>GitHub Packages</name>
-      <url>https://maven.pkg.github.com/zZHorizonZz/leadseal</url>
+      <url>https://maven.pkg.github.com/cloudeko/cloudeko-schema</url>
     </snapshotRepository>
   </distributionManagement>
 
   <modules>
-    <module>leadseal-dialect</module>
-    <module>leadseal-dialect-postgres</module>
-    <module>leadseal-dialect-mariadb</module>
-    <module>leadseal-dialect-sqlserver</module>
-    <module>leadseal-dialect-sqlite</module>
-    <module>leadseal-protobuf</module>
-    <module>leadseal-protoc</module>
-    <module>leadseal-it</module>
+    <module>cloudeko-schema-dialect</module>
+    <module>cloudeko-schema-dialect-postgres</module>
+    <module>cloudeko-schema-dialect-mariadb</module>
+    <module>cloudeko-schema-dialect-sqlserver</module>
+    <module>cloudeko-schema-dialect-sqlite</module>
+    <module>cloudeko-schema-protobuf</module>
+    <module>cloudeko-schema-protoc</module>
+    <module>cloudeko-schema-it</module>
   </modules>
 
   <properties>
@@ -55,7 +55,7 @@
     <maven.compiler.release>25</maven.compiler.release>
 
     <protobuf.version>4.36.2</protobuf.version>
-    <aquery.version>0.4.0</aquery.version>
+    <cloudeko-aip.version>0.1.0</cloudeko-aip.version>
     <jackson.version>2.22.4</jackson.version>
     <picocli.version>4.7.7</picocli.version>
 
@@ -78,9 +78,9 @@
         <version>${protobuf.version}</version>
       </dependency>
       <dependency>
-        <groupId>dev.horizon</groupId>
-        <artifactId>aquery-grammar-cel</artifactId>
-        <version>${aquery.version}</version>
+        <groupId>dev.cloudeko</groupId>
+        <artifactId>cloudeko-aip-grammar-cel</artifactId>
+        <version>${cloudeko-aip.version}</version>
       </dependency>
       <dependency>
         <groupId>com.fasterxml.jackson.core</groupId>
@@ -152,7 +152,7 @@
   <repositories>
     <repository>
       <id>github</id>
-      <url>https://maven.pkg.github.com/zZHorizonZz/aquery</url>
+      <url>https://maven.pkg.github.com/cloudeko/cloudeko-aip</url>
     </repository>
   </repositories>
 

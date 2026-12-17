@@ -1,5 +1,5 @@
 ---
-description: The SQL that each leadseal dialect writes for each change and feature, and what each database does not support.
+description: The SQL that each Cloudeko Schema dialect writes for each change and feature, and what each database does not support.
 content_type: reference
 ---
 
@@ -55,5 +55,5 @@ SQLite keeps times as text. Its current time default gives UTC with six digits o
 `2026-01-05T10:00:00.123000Z`, so it compares as text with times that clients write to the microsecond. SQLite counts
 to the millisecond, so the last three digits are 0.
 
-A change that a database does not support stops leadseal with an `UnsupportedChangeException`.
+A change that a database does not support stops Cloudeko Schema with an `UnsupportedChangeException`.
 Refer to [Troubleshooting dialects](troubleshooting-dialects.md).

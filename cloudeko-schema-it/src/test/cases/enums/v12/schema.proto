@@ -1,0 +1,12 @@
+syntax = "proto3";
+
+package enums.v12;
+
+import "cloudeko/schema/v1/options.proto";
+
+message Shipment {
+  option (cloudeko.schema.v1.table) = {name: "shipments"};
+
+  int64 id = 1 [(cloudeko.schema.v1.column).primary_key = true];
+  string state = 2;
+}

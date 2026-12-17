@@ -1,0 +1,20 @@
+syntax = "proto3";
+
+package cloudeko.schema.invalid;
+
+import "cloudeko/schema/v1/options.proto";
+
+option java_multiple_files = true;
+option java_package = "dev.cloudeko.schema.protobuf.invalid.target";
+
+message TriggerTarget {
+  option (cloudeko.schema.v1.table) = {
+    trigger: {
+      name: "log"
+      on: [EVENT_INSERT]
+      actions: [{insert: {message: "cloudeko.schema.invalid.Missing", values: [{key: "id" value: "id"}]}}]
+    }
+  };
+
+  int64 id = 1 [(cloudeko.schema.v1.column).primary_key = true];
+}

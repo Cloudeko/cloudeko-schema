@@ -1,11 +1,11 @@
 ---
-description: The leadseal exceptions, each of which names who has to fix the problem: the schema, a database, the migration history or the build.
+description: The Cloudeko Schema exceptions, each of which names who has to fix the problem: the schema, a database, the migration history or the build.
 content_type: reference
 ---
 
 # Exceptions
 
-Every problem that stops leadseal is a `SchemaException`, in the package `dev.horizon.leadseal`.
+Every problem that stops Cloudeko Schema is a `SchemaException`, in the package `dev.cloudeko.schema`.
 Each kind of problem is its own subclass, so your code can tell who has to fix it.
 The protoc plugin prints the message after `Migration generation failed:`.
 Refer to [Generate migrations from Java](generate-migrations-from-java.md).
@@ -26,7 +26,7 @@ Catch it to handle every kind.
 
 | Name                         | Message                                                                                                              |
 | ---------------------------- | -------------------------------------------------------------------------------------------------------------------- |
-| `InvalidSchemaException`     | `The table message shop.v1.Order has no primary key. Set (leadseal.v1.column).primary_key on its key fields.`        |
+| `InvalidSchemaException`     | `The table message shop.v1.Order has no primary key. Set (cloudeko.schema.v1.column).primary_key on its key fields.`        |
 | `UnsupportedChangeException` | `MariaDB has no partial indexes, so it cannot create the index 'ux_orders_customer_id' with the condition line = 1.` |
 | `BrokenHistoryException`     | `The snapshot db/migration/snapshots/298c2267bb456adc/contract.json is missing.`                                     |
 | `ConfigurationException`     | `No installed dialect is named 'oracle'. Installed dialects: [mariadb, postgresql, sqlite, sqlserver].`              |

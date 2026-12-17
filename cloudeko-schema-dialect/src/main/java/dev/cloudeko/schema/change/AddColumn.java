@@ -1,0 +1,39 @@
+package dev.cloudeko.schema.change;
+
+import dev.cloudeko.schema.Column;
+import dev.cloudeko.schema.TableName;
+import dev.cloudeko.schema.Transition;
+import dev.cloudeko.schema.Transition.TableTransition;
+import dev.cloudeko.schema.attribute.Generated;
+import dev.cloudeko.schema.command.Command;
+import dev.cloudeko.schema.command.Ddl;
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * Adds a column.
+ *
+ * @param table the table
+ * @param column the column
+ */
+public record AddColumn(TableName table, Column column) implements TableChange {
+
+  @Override
+  public String summary() {
+    return "add_" + table.name() + "_" + column.name();
+  }
+
+  @Override
+  public Phase phase() {
+    return column.attribute(Generated.class).isPresent() ? Phase.ADD_GENERATED_COLUMNS : Phase.ADD_COLUMNS;
+  }
+
+  @Override
+  public List<Command> commands(Ddl ddl, Transition transition) {
+    TableTransition target = table(transition);
+    List<Command> all = new ArrayList<>(ddl.column().addColumn(target.column(column.name())));
+    ddl.dialect().typeCheck(target.name().name(), column.name(), column.type())
+        .ifPresent(check -> all.addAll(ddl.constraint().addCheck(target, check)));
+    return all;
+  }
+}

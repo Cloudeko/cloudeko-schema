@@ -1,0 +1,19 @@
+syntax = "proto3";
+
+package cloudeko.schema.invalid;
+
+import "cloudeko/schema/v1/options.proto";
+
+option java_multiple_files = true;
+option java_package = "dev.cloudeko.schema.protobuf.invalid.enumdefault";
+
+message UnknownEnumDefault {
+  option (cloudeko.schema.v1.table) = {};
+
+  enum State {
+    STATE_UNSPECIFIED = 0;
+  }
+
+  int64 id = 1 [(cloudeko.schema.v1.column).primary_key = true];
+  State state = 2 [(cloudeko.schema.v1.column).text.default_value = "STATE_GONE"];
+}

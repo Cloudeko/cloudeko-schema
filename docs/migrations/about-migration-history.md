@@ -1,12 +1,12 @@
 ---
-description: The leadseal migration directory holds every migration and a snapshot of the schema after each one, so leadseal needs only your current tables.
+description: The Cloudeko Schema migration directory holds every migration and a snapshot of the schema after each one, so Cloudeko Schema needs only your current tables.
 content_type: concept
 ---
 
 # About migration history
 
-A migration directory holds every migration that leadseal generated, and a snapshot of the schema after each one.
-Leadseal reads this directory on every run.
+A migration directory holds every migration that Cloudeko Schema generated, and a snapshot of the schema after each one.
+Cloudeko Schema reads this directory on every run.
 It then needs only your current tables to find what changed.
 
 ## The directory
@@ -47,9 +47,9 @@ The first migration starts from the empty schema.
 Each later migration starts from the schema that the migration before it creates.
 The migrations form one chain, ordered by version.
 
-On each run, leadseal does this:
+On each run, Cloudeko Schema does this:
 
-| Stage   | What leadseal does                                                                                                         |
+| Stage   | What Cloudeko Schema does                                                                                                         |
 | ------- | -------------------------------------------------------------------------------------------------------------------------- |
 | Read    | It reads every `migration.json`, orders the migrations by version and checks the chain.                                    |
 | Fill in | It writes the SQL of each dialect that an existing migration has no file for. This is how you add a database to a project. |
@@ -57,8 +57,8 @@ On each run, leadseal does this:
 | Diff    | It compares the latest snapshot with your schema. When they have no differences, it stops.                                 |
 | Write   | It writes the snapshot, the migration folder, `migration.json` and one SQL file for each dialect.                          |
 
-Leadseal never changes a file that exists.
-When you edit a generated SQL file, leadseal keeps your edit.
+Cloudeko Schema never changes a file that exists.
+When you edit a generated SQL file, Cloudeko Schema keeps your edit.
 
 ## Changes run in phases
 
@@ -84,8 +84,8 @@ A foreign key is dropped before the tables and columns that it reads, and added 
 - It is not a record of the databases.
   Flyway records which migrations a database ran.
 - It is not rewritten.
-  Leadseal adds files and never edits or deletes one.
+  Cloudeko Schema adds files and never edits or deletes one.
 - It is not optional.
-  Without the snapshots, leadseal cannot find what changed.
+  Without the snapshots, Cloudeko Schema cannot find what changed.
 - It is not one file per database.
   One migration has the SQL of every dialect you choose.

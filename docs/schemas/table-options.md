@@ -1,36 +1,36 @@
 ---
-description: Every field of the leadseal (leadseal.v1.table) protobuf option, which makes a message a table.
+description: Every field of the Cloudeko Schema (cloudeko.schema.v1.table) protobuf option, which makes a message a table.
 content_type: reference
 ---
 
 # Table options
 
-Import `leadseal/v1/options.proto` to use the options.
-A message with the `(leadseal.v1.table)` option is a table, and other messages are not.
+Import `cloudeko/schema/v1/options.proto` to use the options.
+A message with the `(cloudeko.schema.v1.table)` option is a table, and other messages are not.
 Refer to [Generate migrations with protoc](../migrations/generate-migrations-with-protoc.md).
 
 ```proto
 import "google/protobuf/timestamp.proto";
-import "leadseal/v1/options.proto";
+import "cloudeko/schema/v1/options.proto";
 
 // The lines of an order.
 message OrderLine {
-  option (leadseal.v1.table) = {
+  option (cloudeko.schema.v1.table) = {
     schema: "sales"
     index: {fields: ["product", "line"], unique: true}
     check: {expression: "quantity > 0"}
   };
 
-  int64 order_id = 1 [(leadseal.v1.column) = {
+  int64 order_id = 1 [(cloudeko.schema.v1.column) = {
     primary_key: true
     foreign_key: {message: "shop.v1.Order", on_delete: ACTION_CASCADE}
   }];
-  int32 line = 2 [(leadseal.v1.column).primary_key = true];
+  int32 line = 2 [(cloudeko.schema.v1.column).primary_key = true];
   // The product name, as the customer saw it.
-  string product = 3 [(leadseal.v1.column).text = {length: 100, collation: {key: "postgresql" value: "C"}}];
-  int32 quantity = 4 [(leadseal.v1.column).integer.default_value = 1];
-  string price = 5 [(leadseal.v1.column).decimal = {precision: 12, scale: 2}];
-  google.protobuf.Timestamp added = 6 [(leadseal.v1.column) = {nullable: false, timestamp: {default_now: true}}];
+  string product = 3 [(cloudeko.schema.v1.column).text = {length: 100, collation: {key: "postgresql" value: "C"}}];
+  int32 quantity = 4 [(cloudeko.schema.v1.column).integer.default_value = 1];
+  string price = 5 [(cloudeko.schema.v1.column).decimal = {precision: 12, scale: 2}];
+  google.protobuf.Timestamp added = 6 [(cloudeko.schema.v1.column) = {nullable: false, timestamp: {default_now: true}}];
 }
 ```
 
@@ -42,7 +42,7 @@ The leading comment of a field is the column comment.
 In the example, the table comment is `The lines of an order.`
 SQLite has no comments, so its migrations leave them out.
 
-## `(leadseal.v1.table)`
+## `(cloudeko.schema.v1.table)`
 
 A message option of type `TableOptions`.
 

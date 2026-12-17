@@ -10,13 +10,13 @@ Use it for a value that follows from the row, such as the time of the last chang
 
 ```proto
 message Post {
-  option (leadseal.v1.table) = {};
+  option (cloudeko.schema.v1.table) = {};
 
-  int64 id = 1 [(leadseal.v1.column).primary_key = true];
+  int64 id = 1 [(cloudeko.schema.v1.column).primary_key = true];
   string title = 2;
-  string slug = 3 [(leadseal.v1.column).rewrite = "lower(title)"];
-  int64 revision = 4 [(leadseal.v1.column) = {integer: {default_value: 0}, rewrite: "old.revision + 1"}];
-  google.protobuf.Timestamp modified = 5 [(leadseal.v1.column) = {timestamp: {default_now: true}, rewrite: "now()"}];
+  string slug = 3 [(cloudeko.schema.v1.column).rewrite = "lower(title)"];
+  int64 revision = 4 [(cloudeko.schema.v1.column) = {integer: {default_value: 0}, rewrite: "old.revision + 1"}];
+  google.protobuf.Timestamp modified = 5 [(cloudeko.schema.v1.column) = {timestamp: {default_now: true}, rewrite: "now()"}];
 }
 ```
 
@@ -58,7 +58,7 @@ For example, `changed(slug) ? slug : lower(title)` keeps a slug that the update 
 
 A rewrite that reads a field with another rewrite reads the rewritten value.
 With `label` rewritten as `upper(slug)` and `slug` as `lower(title)`, an update first writes the slug and then the label from it.
-Leadseal runs the rewrites in that order, whatever the order of the fields.
+Cloudeko Schema runs the rewrites in that order, whatever the order of the fields.
 Two rewrites that read each other, directly or through others, stop the build.
 
 ## How the database writes a rewrite

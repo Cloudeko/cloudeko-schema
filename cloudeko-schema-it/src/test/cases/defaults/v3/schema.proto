@@ -1,0 +1,13 @@
+syntax = "proto3";
+
+package defaults.v3;
+
+import "cloudeko/schema/v1/options.proto";
+
+message Order {
+  option (cloudeko.schema.v1.table) = {name: "orders"};
+
+  int64 id = 1 [(cloudeko.schema.v1.column).primary_key = true];
+  string created = 2 [(cloudeko.schema.v1.column).timestamp = {default_now: true}];
+  string day = 3 [(cloudeko.schema.v1.column).date = {default_today: true}];
+}

@@ -1,12 +1,12 @@
 ---
-description: Merge two branches that each added a leadseal migration, so the migrations form one chain again.
+description: Merge two branches that each added a Cloudeko Schema migration, so the migrations form one chain again.
 content_type: how-to
 ---
 
 # Merge migration branches
 
 Two branches can each add a migration on top of the same schema.
-After the merge, the directory has two migrations that start from the same schema, and leadseal stops with an error.
+After the merge, the directory has two migrations that start from the same schema, and Cloudeko Schema stops with an error.
 Follow these steps to put one migration after the other.
 
 > [!WARNING]
@@ -18,7 +18,7 @@ Follow these steps to put one migration after the other.
 1. Merge the branches.
 
 2. Build the project.
-   Leadseal stops with an error that names both migrations:
+   Cloudeko Schema stops with an error that names both migrations:
 
    ```text
    The migration 20261014070002 starts from the schema 298c2267bb456adc, but the migration before it, 20261014070001, creates the schema e1ef0ebd6b8b8350. Delete the later migration and generate it again.

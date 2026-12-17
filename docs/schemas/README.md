@@ -1,12 +1,12 @@
 ---
-description: A leadseal schema is the set of tables that your protobuf table messages, or your Java code, declare.
+description: A Cloudeko Schema schema is the set of tables that your protobuf table messages, or your Java code, declare.
 content_type: overview
 ---
 
 # Schemas
 
-A schema is the set of tables that leadseal makes migrations for.
-You declare it as protobuf messages with the `(leadseal.v1.table)` option, or build it in Java.
+A schema is the set of tables that Cloudeko Schema makes migrations for.
+You declare it as protobuf messages with the `(cloudeko.schema.v1.table)` option, or build it in Java.
 Each table has columns, a primary key, and optional indexes, checks, foreign keys and comments.
 
 ## Features
@@ -18,7 +18,7 @@ Refer to [Table options](table-options.md), [Column options](column-options.md) 
 
 ### Column types for every database
 
-Each column has a leadseal column type, and each dialect writes it as a database type.
+Each column has a Cloudeko Schema column type, and each dialect writes it as a database type.
 Refer to [Column types](column-types.md).
 
 ### Values that every update writes
@@ -43,7 +43,7 @@ Refer to [About table identity](about-table-identity.md).
 
 ### Checked before any SQL
 
-Leadseal checks the schema before it writes a migration, and names the message or field that breaks a rule.
+Cloudeko Schema checks the schema before it writes a migration, and names the message or field that breaks a rule.
 Refer to [Troubleshooting schemas](troubleshooting-schemas.md).
 
 ## Related

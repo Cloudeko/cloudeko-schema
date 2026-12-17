@@ -1,0 +1,70 @@
+syntax = "proto3";
+
+package cloudeko.schema.test;
+
+import "google/protobuf/timestamp.proto";
+import "cloudeko/schema/v1/options.proto";
+
+option java_multiple_files = true;
+option java_package = "dev.cloudeko.schema.protobuf.test";
+option java_outer_classname = "PostProto";
+
+message Author {
+  option (cloudeko.schema.v1.table) = {};
+
+  int64 id = 1 [(cloudeko.schema.v1.column).primary_key = true];
+  bool active = 2;
+}
+
+message PostEvent {
+  option (cloudeko.schema.v1.table) = {};
+
+  int64 id = 1 [(cloudeko.schema.v1.column) = {primary_key: true, integer: {identity: true}}];
+  int64 post_id = 2;
+  string title = 3 [(cloudeko.schema.v1.column).nullable = true];
+}
+
+message Post {
+  option (cloudeko.schema.v1.table) = {
+    trigger: {
+      name: "log"
+      on: [EVENT_UPDATE]
+      when: "changed(title)"
+      actions: [{
+        insert: {
+          message: "cloudeko.schema.test.PostEvent"
+          values: [{key: "title" value: "old.title"}, {key: "post_id" value: "id"}]
+        }
+      }]
+    }
+    trigger: {
+      name: "active"
+      on: [EVENT_INSERT]
+      actions: [{assert: {expression: "author.active", message: "The author is not active."}}]
+    }
+    trigger: {
+      name: "purge"
+      on: [EVENT_DELETE]
+      actions: [
+        {delete: {message: "cloudeko.schema.test.PostEvent", where: "post_id == old.id"}},
+        {update: {message: "cloudeko.schema.test.Author", where: "id == old.author_id", set: [{key: "active" value: "false"}]}}
+      ]
+    }
+  };
+
+  int64 id = 1 [(cloudeko.schema.v1.column).primary_key = true];
+  string title = 2;
+  string label = 3 [(cloudeko.schema.v1.column).rewrite = "upper(slug)"];
+  string slug = 4 [(cloudeko.schema.v1.column) = {name: "url_slug", rewrite: "lower(title)"}];
+  int64 revision = 5 [(cloudeko.schema.v1.column).rewrite = "old.revision + 1"];
+  google.protobuf.Timestamp modified = 6 [(cloudeko.schema.v1.column).rewrite = "now()"];
+  optional int64 author_id = 7 [(cloudeko.schema.v1.column).foreign_key = {message: "cloudeko.schema.test.Author"}];
+}
+
+message Comment {
+  option (cloudeko.schema.v1.table) = {};
+
+  int64 id = 1 [(cloudeko.schema.v1.column).primary_key = true];
+  string author = 2;
+  optional int64 author_id = 3 [(cloudeko.schema.v1.column).foreign_key = {message: "cloudeko.schema.test.Author"}];
+}

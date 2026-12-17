@@ -10,7 +10,7 @@ An action writes the rows of another table, or refuses the mutation with a messa
 
 ```proto
 message Order {
-  option (leadseal.v1.table) = {
+  option (cloudeko.schema.v1.table) = {
     trigger: {
       name: "log_state"
       on: [EVENT_UPDATE]
@@ -33,9 +33,9 @@ message Order {
     }
   };
 
-  int64 id = 1 [(leadseal.v1.column).primary_key = true];
+  int64 id = 1 [(cloudeko.schema.v1.column).primary_key = true];
   string state = 2;
-  optional int64 customer_id = 3 [(leadseal.v1.column).foreign_key = {message: "shop.v1.Customer"}];
+  optional int64 customer_id = 3 [(cloudeko.schema.v1.column).foreign_key = {message: "shop.v1.Customer"}];
 }
 ```
 

@@ -1,0 +1,14 @@
+syntax = "proto3";
+
+package cloudeko.schema.invalid;
+
+import "cloudeko/schema/v1/options.proto";
+
+option java_multiple_files = true;
+option java_package = "dev.cloudeko.schema.protobuf.invalid.key";
+
+message RewriteKey {
+  option (cloudeko.schema.v1.table) = {};
+
+  int64 id = 1 [(cloudeko.schema.v1.column) = {primary_key: true, rewrite: "old.id + 1"}];
+}

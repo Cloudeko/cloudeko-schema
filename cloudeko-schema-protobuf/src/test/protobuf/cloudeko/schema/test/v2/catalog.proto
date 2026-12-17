@@ -1,0 +1,27 @@
+syntax = "proto3";
+
+package cloudeko.schema.test.v2;
+
+import "cloudeko/schema/v1/options.proto";
+
+option java_multiple_files = true;
+option java_outer_classname = "CatalogProto";
+option java_package = "dev.cloudeko.schema.protobuf.test.v2";
+
+message Product {
+  option (cloudeko.schema.v1.table) = {};
+
+  int64 id = 1 [(cloudeko.schema.v1.column).primary_key = true];
+
+  message Variant {
+    option (cloudeko.schema.v1.table) = {};
+
+    int64 id = 1 [(cloudeko.schema.v1.column).primary_key = true];
+  }
+}
+
+message Price {
+  option (cloudeko.schema.v1.table) = {id: "catalog.Price"};
+
+  int64 id = 1 [(cloudeko.schema.v1.column).primary_key = true];
+}

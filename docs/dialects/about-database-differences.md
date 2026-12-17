@@ -1,5 +1,5 @@
 ---
-description: How leadseal migrations work around what PostgreSQL, MariaDB, SQL Server and SQLite cannot change in place.
+description: How Cloudeko Schema migrations work around what PostgreSQL, MariaDB, SQL Server and SQLite cannot change in place.
 content_type: concept
 ---
 
@@ -78,11 +78,11 @@ So a migration that rebuilds a referenced table turns off foreign keys while it 
 ```sql
 PRAGMA foreign_keys = OFF;
 
-CREATE TEMP TABLE "leadseal_check" (foreign_keys INTEGER CONSTRAINT foreign_keys_must_be_off CHECK (foreign_keys = 0), violations INTEGER CONSTRAINT foreign_keys_must_hold CHECK (violations = 0));
-INSERT INTO "leadseal_check" (foreign_keys) SELECT foreign_keys FROM pragma_foreign_keys;
+CREATE TEMP TABLE "schema_check" (foreign_keys INTEGER CONSTRAINT foreign_keys_must_be_off CHECK (foreign_keys = 0), violations INTEGER CONSTRAINT foreign_keys_must_hold CHECK (violations = 0));
+INSERT INTO "schema_check" (foreign_keys) SELECT foreign_keys FROM pragma_foreign_keys;
 
-INSERT INTO "leadseal_check" (violations) SELECT COUNT(*) FROM pragma_foreign_key_check;
-DROP TABLE "leadseal_check";
+INSERT INTO "schema_check" (violations) SELECT COUNT(*) FROM pragma_foreign_key_check;
+DROP TABLE "schema_check";
 
 PRAGMA foreign_keys = ON;
 ```
@@ -91,7 +91,7 @@ The rebuild runs between the two `INSERT` statements.
 The first `INSERT` fails if foreign keys are still on, and the second fails if a row breaks a foreign key.
 
 SQLite ignores `PRAGMA foreign_keys` inside a transaction, so this script must run outside one.
-Leadseal writes a `.sql.conf` file with `executeInTransaction=false` next to the script, and Flyway reads it.
+Cloudeko Schema writes a `.sql.conf` file with `executeInTransaction=false` next to the script, and Flyway reads it.
 If the script runs in a transaction while foreign keys are on, it fails before it changes a table.
 Outside a transaction, SQLite runs each statement on its own, so the statements before a failure stay applied.
 

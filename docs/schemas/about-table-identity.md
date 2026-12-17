@@ -1,12 +1,12 @@
 ---
-description: Leadseal matches tables and columns by a stable id, so a rename keeps the rows and a new id drops the old table or column.
+description: Cloudeko Schema matches tables and columns by a stable id, so a rename keeps the rows and a new id drops the old table or column.
 content_type: concept
 ---
 
 # About table identity
 
 Each table and column has an id.
-Leadseal compares two schemas by id, not by name.
+Cloudeko Schema compares two schemas by id, not by name.
 A table or column that keeps its id but gets another name is renamed, and keeps its rows.
 A table or column whose id changes is dropped, and a new one is created.
 The build warns about each drop.

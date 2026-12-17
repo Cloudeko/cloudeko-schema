@@ -1,0 +1,13 @@
+syntax = "proto3";
+
+package keys.v15;
+
+import "cloudeko/schema/v1/options.proto";
+
+message Order {
+  option (cloudeko.schema.v1.table) = {name: "purchases"};
+
+  int64 id = 1 [(cloudeko.schema.v1.column).primary_key = true];
+  int64 customer_id = 2;
+  int32 line = 3 [(cloudeko.schema.v1.column).primary_key = true];
+}

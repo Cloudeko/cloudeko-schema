@@ -11,14 +11,14 @@ Use it for a value that always follows from the row, such as a total, a label in
 
 ```proto
 message Order {
-  option (leadseal.v1.table) = {};
+  option (cloudeko.schema.v1.table) = {};
 
-  int64 id = 1 [(leadseal.v1.column).primary_key = true];
+  int64 id = 1 [(cloudeko.schema.v1.column).primary_key = true];
   int64 price = 2;
   int32 quantity = 3;
   optional string note = 4;
-  int64 total = 5 [(leadseal.v1.column).generated = "price * quantity"];
-  string label = 6 [(leadseal.v1.column).generated = "upper(note)"];
+  int64 total = 5 [(cloudeko.schema.v1.column).generated = "price * quantity"];
+  string label = 6 [(cloudeko.schema.v1.column).generated = "upper(note)"];
 }
 ```
 

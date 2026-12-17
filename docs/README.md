@@ -1,13 +1,13 @@
 ---
-description: Leadseal generates SQL migration files for PostgreSQL, MariaDB, SQL Server and SQLite from protobuf table messages.
+description: Cloudeko Schema generates SQL migration files for PostgreSQL, MariaDB, SQL Server and SQLite from protobuf table messages.
 content_type: overview
 ---
 
-# Leadseal
+# Cloudeko Schema
 
-Leadseal generates SQL migration files from protobuf messages.
+Cloudeko Schema generates SQL migration files from protobuf messages.
 You mark a message as a table with a protobuf option.
-When protoc runs, leadseal compares your table messages with the schema of the latest migration.
+When protoc runs, Cloudeko Schema compares your table messages with the schema of the latest migration.
 It then writes a new migration with the SQL of each database that you choose.
 You apply the migrations with Flyway or another migration tool.
 
@@ -15,7 +15,7 @@ You apply the migrations with Flyway or another migration tool.
 
 ### Migrations from protoc
 
-`protoc-gen-leadseal` runs in your build and writes a migration each time a table message changes.
+`protoc-gen-cloudeko-schema` runs in your build and writes a migration each time a table message changes.
 When nothing changes, it writes nothing.
 Refer to [Generate migrations with protoc](migrations/generate-migrations-with-protoc.md).
 
@@ -27,7 +27,7 @@ Refer to [Generate migrations from Java](migrations/generate-migrations-from-jav
 ### A history in your repository
 
 The migration directory holds every migration and a snapshot of the schema after each one.
-You commit it with your code, and leadseal reads it on every run.
+You commit it with your code, and Cloudeko Schema reads it on every run.
 Refer to [About migration history](migrations/about-migration-history.md).
 
 ### Tables that keep their rows
@@ -39,7 +39,7 @@ Refer to [About table identity](schemas/about-table-identity.md) and [About data
 ### Four databases
 
 One schema gives the SQL of PostgreSQL, MariaDB, SQL Server and SQLite.
-Leadseal stops with an error when a database cannot make a change.
+Cloudeko Schema stops with an error when a database cannot make a change.
 Refer to [Dialect support](dialects/dialect-support.md).
 
 ## Related

@@ -48,9 +48,9 @@ jobs:
       - name: Verify
         run: >-
           mvn --batch-mode --no-transfer-progress verify
-          -Dleadseal.test.postgres.image=${{ matrix.servers.postgres }}
-          -Dleadseal.test.mariadb.image=${{ matrix.servers.mariadb }}
-          -Dleadseal.test.sqlserver.image=${{ matrix.servers.sqlserver }}
+          -Dcloudeko.schema.test.postgres.image=${{ matrix.servers.postgres }}
+          -Dcloudeko.schema.test.mariadb.image=${{ matrix.servers.mariadb }}
+          -Dcloudeko.schema.test.sqlserver.image=${{ matrix.servers.sqlserver }}
         env:
           MAVEN_USERNAME: ${{ github.actor }}
           MAVEN_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -75,7 +75,7 @@ jobs:
         with:
           name: jars
           path: |
-            */target/leadseal*.jar
+            */target/cloudeko-schema*.jar
           if-no-files-found: error
 
   publish-snapshot:

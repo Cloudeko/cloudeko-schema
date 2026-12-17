@@ -1,5 +1,5 @@
 ---
-description: Write a leadseal dialect for another database, register it for ServiceLoader, and test it with the contract tests and the behavior cases.
+description: Write a Cloudeko Schema dialect for another database, register it for ServiceLoader, and test it with the contract tests and the behavior cases.
 content_type: how-to
 ---
 
@@ -7,7 +7,7 @@ content_type: how-to
 
 A dialect is a `Dialect` that writes names, values and types, and a `Ddl` that gives the commands of each change.
 The default methods of `Ddl` write standard SQL, so a dialect overrides only what its database writes differently.
-Use this page to support a database that leadseal has no module for.
+Use this page to support a database that Cloudeko Schema has no module for.
 
 ## Before you begin
 
@@ -16,18 +16,18 @@ Use this page to support a database that leadseal has no module for.
 
 ## Steps
 
-1. Create a module that depends on `leadseal-dialect`, and on its test-jar for the contract tests:
+1. Create a module that depends on `cloudeko-schema-dialect`, and on its test-jar for the contract tests:
 
    ```xml
    <dependency>
-     <groupId>dev.horizon</groupId>
-     <artifactId>leadseal-dialect</artifactId>
-     <version>0.3.2-SNAPSHOT</version> <!-- x-release-please-version -->
+     <groupId>dev.cloudeko</groupId>
+     <artifactId>cloudeko-schema-dialect</artifactId>
+     <version>0.1.0-SNAPSHOT</version> <!-- x-release-please-version -->
    </dependency>
    <dependency>
-     <groupId>dev.horizon</groupId>
-     <artifactId>leadseal-dialect</artifactId>
-     <version>0.3.2-SNAPSHOT</version> <!-- x-release-please-version -->
+     <groupId>dev.cloudeko</groupId>
+     <artifactId>cloudeko-schema-dialect</artifactId>
+     <version>0.1.0-SNAPSHOT</version> <!-- x-release-please-version -->
      <type>test-jar</type>
      <scope>test</scope>
    </dependency>
@@ -62,7 +62,7 @@ Use this page to support a database that leadseal has no module for.
 
    Also implement `type`, `literal`, `currentDate`, `currentTimestamp`, `randomUuid` and `ddl`.
 
-   From `leadseal-dialect-postgres/src/main/java/dev/horizon/leadseal/postgres/PostgresDialect.java`.
+   From `cloudeko-schema-dialect-postgres/src/main/java/dev/cloudeko/schema/postgres/PostgresDialect.java`.
 
 3. Implement `Ddl` with its parts: tables, columns, constraints, triggers and comments:
 
@@ -108,7 +108,7 @@ Use this page to support a database that leadseal has no module for.
    }
    ```
 
-   From `leadseal-dialect-sqlite/src/main/java/dev/horizon/leadseal/sqlite/SqliteTableDdl.java`.
+   From `cloudeko-schema-dialect-sqlite/src/main/java/dev/cloudeko/schema/sqlite/SqliteTableDdl.java`.
 
 5. Return no commands for a change that the database has nothing to write for:
 
@@ -130,19 +130,19 @@ Use this page to support a database that leadseal has no module for.
 6. Register the dialect in `module-info.java`:
 
    ```java
-   module dev.horizon.leadseal.postgres {
-     requires transitive dev.horizon.leadseal;
+   module dev.cloudeko.schema.postgres {
+     requires transitive dev.cloudeko.schema;
 
-     exports dev.horizon.leadseal.postgres;
+     exports dev.cloudeko.schema.postgres;
 
-     provides dev.horizon.leadseal.Dialect with dev.horizon.leadseal.postgres.PostgresDialect;
+     provides dev.cloudeko.schema.Dialect with dev.cloudeko.schema.postgres.PostgresDialect;
    }
    ```
 
-7. Register it for the class path in `src/main/resources/META-INF/services/dev.horizon.leadseal.Dialect`:
+7. Register it for the class path in `src/main/resources/META-INF/services/dev.cloudeko.schema.Dialect`:
 
    ```text
-   dev.horizon.leadseal.postgres.PostgresDialect
+   dev.cloudeko.schema.postgres.PostgresDialect
    ```
 
 8. Write the test database.
@@ -152,7 +152,7 @@ Use this page to support a database that leadseal has no module for.
    final class PostgresTestDatabase extends ContainerDatabase {
 
      private static final PostgreSQLContainer CONTAINER = new PostgreSQLContainer(
-         System.getProperty("leadseal.test.postgres.image", "postgres:17-alpine"));
+         System.getProperty("cloudeko.schema.test.postgres.image", "postgres:17-alpine"));
 
      PostgresTestDatabase() {
        super(CONTAINER);
@@ -173,9 +173,9 @@ Use this page to support a database that leadseal has no module for.
    }
    ```
 
-10. Add the database to the behavior cases of `leadseal-it`.
-    The cases in `leadseal-it/src/test/cases` state what a generated schema does on each database: the columns, keys and indexes of each table, the rows after each migration, and the errors of the constraints and triggers.
-    Add a constant for the database to `Database` in `leadseal-it`, and a dependency on the dialect module.
+10. Add the database to the behavior cases of `cloudeko-schema-it`.
+    The cases in `cloudeko-schema-it/src/test/cases` state what a generated schema does on each database: the columns, keys and indexes of each table, the rows after each migration, and the errors of the constraints and triggers.
+    Add a constant for the database to `Database` in `cloudeko-schema-it`, and a dependency on the dialect module.
     A case that the database cannot run names the other databases in its `-- databases:` line.
 
 ## Check the result

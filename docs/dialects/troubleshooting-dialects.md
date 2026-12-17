@@ -1,18 +1,18 @@
 ---
-description: Find the cause and the fix of leadseal errors about changes that a database cannot make.
+description: Find the cause and the fix of Cloudeko Schema errors about changes that a database cannot make.
 content_type: troubleshooting
 ---
 
 # Troubleshooting dialects
 
 A change that a database of your `dialect` options cannot make stops the build with an `UnsupportedChangeException`.
-Leadseal writes no file for that migration.
+Cloudeko Schema writes no file for that migration.
 For what each database supports, refer to [Dialect support](dialect-support.md).
 
 ## ... cannot use the column ... in a key or an index, because its type is ...
 
 ```text
---leadseal_out: Migration generation failed: MariaDB cannot use the column orders.state in a key or an index, because its type is LONGTEXT. Give the column a length.
+--cloudeko-schema_out: Migration generation failed: MariaDB cannot use the column orders.state in a key or an index, because its type is LONGTEXT. Give the column a length.
 ```
 
 **Cause**: A text, bytes or JSON column without a length is in a primary key, an index or a foreign key.
@@ -26,7 +26,7 @@ On SQL Server, use at most `4000` for text and `8000` for bytes.
 ## SQLite has no namespaces, so ...
 
 ```text
---leadseal_out: Migration generation failed: SQLite has no namespaces, so the table 'orders' cannot be in the namespace 'sales'.
+--cloudeko-schema_out: Migration generation failed: SQLite has no namespaces, so the table 'orders' cannot be in the namespace 'sales'.
 ```
 
 **Cause**: A table message has a `schema` option, and `sqlite` is one of the dialects.
@@ -38,7 +38,7 @@ On SQL Server, use at most `4000` for text and `8000` for bytes.
 ## MariaDB has no partial indexes, so it cannot create the index ...
 
 ```text
---leadseal_out: Migration generation failed: MariaDB has no partial indexes, so it cannot create the index 'ux_orders_customer_id' with the condition line = 1.
+--cloudeko-schema_out: Migration generation failed: MariaDB has no partial indexes, so it cannot create the index 'ux_orders_customer_id' with the condition line = 1.
 ```
 
 **Cause**: An index has a `where` condition, and `mariadb` is one of the dialects.
@@ -50,7 +50,7 @@ On SQL Server, use at most `4000` for text and `8000` for bytes.
 ## SQL Server cannot add IDENTITY to the existing column ...
 
 ```text
---leadseal_out: Migration generation failed: SQL Server cannot add IDENTITY to the existing column orders.id. Add a new column or a new table instead.
+--cloudeko-schema_out: Migration generation failed: SQL Server cannot add IDENTITY to the existing column orders.id. Add a new column or a new table instead.
 ```
 
 **Cause**: An existing column gets `identity: true`, and `sqlserver` is one of the dialects.
@@ -62,7 +62,7 @@ On SQL Server, use at most `4000` for text and `8000` for bytes.
 ## SQL Server cannot remove IDENTITY from the existing column ...
 
 ```text
---leadseal_out: Migration generation failed: SQL Server cannot remove IDENTITY from the existing column orders.id. Add a new column or a new table instead.
+--cloudeko-schema_out: Migration generation failed: SQL Server cannot remove IDENTITY from the existing column orders.id. Add a new column or a new table instead.
 ```
 
 **Cause**: An existing identity column loses `identity: true`, and `sqlserver` is one of the dialects.
@@ -74,7 +74,7 @@ On SQL Server, use at most `4000` for text and `8000` for bytes.
 ## ... cannot store the column ... with a precision of ...
 
 ```text
---leadseal_out: Migration generation failed: SQL Server cannot store the column orders.total with a precision of 40 and a scale of 2. The maximum precision is 38 and the maximum scale is 38.
+--cloudeko-schema_out: Migration generation failed: SQL Server cannot store the column orders.total with a precision of 40 and a scale of 2. The maximum precision is 38 and the maximum scale is 38.
 ```
 
 **Cause**: The `precision` or `scale` of a `decimal` option is above the limit of a database.

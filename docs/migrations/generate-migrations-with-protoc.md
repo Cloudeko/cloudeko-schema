@@ -1,11 +1,11 @@
 ---
-description: Run protoc-gen-leadseal with protobuf-maven-plugin so that each Maven build writes the next leadseal migration.
+description: Run protoc-gen-cloudeko-schema with protobuf-maven-plugin so that each Maven build writes the next Cloudeko Schema migration.
 content_type: how-to
 ---
 
 # Generate migrations with protoc
 
-`protoc-gen-leadseal` is a protoc plugin.
+`protoc-gen-cloudeko-schema` is a protoc plugin.
 It reads the table messages of the files that protoc compiles, and returns the files of the next migration.
 Use it when your tables are protobuf messages.
 To build the schema in Java instead, refer to [Generate migrations from Java](generate-migrations-from-java.md).
@@ -18,18 +18,18 @@ To build the schema in Java instead, refer to [Generate migrations from Java](ge
 
 ## Steps
 
-1. Add `leadseal-protobuf`, so that your protobuf files can import `leadseal/v1/options.proto`:
+1. Add `cloudeko-schema-protobuf`, so that your protobuf files can import `cloudeko/schema/v1/options.proto`:
 
    ```xml
    <dependency>
-     <groupId>dev.horizon</groupId>
-     <artifactId>leadseal-protobuf</artifactId>
-     <version>0.3.2-SNAPSHOT</version> <!-- x-release-please-version -->
+     <groupId>dev.cloudeko</groupId>
+     <artifactId>cloudeko-schema-protobuf</artifactId>
+     <version>0.1.0-SNAPSHOT</version> <!-- x-release-please-version -->
      <scope>provided</scope>
    </dependency>
    ```
 
-2. Add `leadseal-protoc` to protobuf-maven-plugin as a `jvm-maven` plugin.
+2. Add `cloudeko-schema-protoc` to protobuf-maven-plugin as a `jvm-maven` plugin.
    Set the plugin output and the `migrations` option to the same directory:
 
    ```xml
@@ -41,9 +41,9 @@ To build the schema in Java instead, refer to [Generate migrations from Java](ge
        <protoc>4.36.2</protoc>
        <plugins>
          <plugin kind="jvm-maven">
-           <groupId>dev.horizon</groupId>
-           <artifactId>leadseal-protoc</artifactId>
-           <version>0.3.2-SNAPSHOT</version> <!-- x-release-please-version -->
+           <groupId>dev.cloudeko</groupId>
+           <artifactId>cloudeko-schema-protoc</artifactId>
+           <version>0.1.0-SNAPSHOT</version> <!-- x-release-please-version -->
            <options>migrations=${project.basedir}/src/main/resources/db/migration,dialect=postgresql</options>
            <outputDirectory>${project.basedir}/src/main/resources/db/migration</outputDirectory>
            <registerAsCompilationRoot>false</registerAsCompilationRoot>

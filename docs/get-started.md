@@ -1,5 +1,5 @@
 ---
-description: Generate a first PostgreSQL migration with leadseal from one protobuf table message in a Maven build.
+description: Generate a first PostgreSQL migration with Cloudeko Schema from one protobuf table message in a Maven build.
 content_type: get-started
 ---
 
@@ -17,7 +17,7 @@ You mark one protobuf message as a table, build the project, and get a PostgreSQ
 
 The build runs protoc 4.36.2 through protobuf-maven-plugin 5.1.11, so you do not install protoc.
 
-## 1. Add leadseal to the project
+## 1. Add Cloudeko Schema to the project
 
 1. Add the GitHub Packages repository to your `pom.xml`:
 
@@ -25,7 +25,7 @@ The build runs protoc 4.36.2 through protobuf-maven-plugin 5.1.11, so you do not
    <repositories>
      <repository>
        <id>github</id>
-       <url>https://maven.pkg.github.com/zZHorizonZz/leadseal</url>
+       <url>https://maven.pkg.github.com/cloudeko/cloudeko-schema</url>
      </repository>
    </repositories>
    ```
@@ -44,14 +44,14 @@ The build runs protoc 4.36.2 through protobuf-maven-plugin 5.1.11, so you do not
    </settings>
    ```
 
-3. Add `leadseal-protobuf`, which contains `leadseal/v1/options.proto`:
+3. Add `cloudeko-schema-protobuf`, which contains `cloudeko/schema/v1/options.proto`:
 
    <!-- x-release-please-start-version -->
    ```xml
    <dependency>
-     <groupId>dev.horizon</groupId>
-     <artifactId>leadseal-protobuf</artifactId>
-     <version>0.3.2-SNAPSHOT</version>
+     <groupId>dev.cloudeko</groupId>
+     <artifactId>cloudeko-schema-protobuf</artifactId>
+     <version>0.1.0-SNAPSHOT</version>
      <scope>provided</scope>
    </dependency>
    ```
@@ -66,20 +66,20 @@ The build runs protoc 4.36.2 through protobuf-maven-plugin 5.1.11, so you do not
 
    package shop.v1;
 
-   import "leadseal/v1/options.proto";
+   import "cloudeko/schema/v1/options.proto";
 
    message Order {
-     option (leadseal.v1.table) = {name: "orders"};
+     option (cloudeko.schema.v1.table) = {name: "orders"};
 
-     int64 id = 1 [(leadseal.v1.column).primary_key = true];
-     string state = 2 [(leadseal.v1.column) = {index: true, text: {length: 20}}];
+     int64 id = 1 [(cloudeko.schema.v1.column).primary_key = true];
+     string state = 2 [(cloudeko.schema.v1.column) = {index: true, text: {length: 20}}];
      optional string note = 3;
    }
    ```
 
 ## 3. Run the plugin
 
-1. Add protobuf-maven-plugin with `leadseal-protoc`.
+1. Add protobuf-maven-plugin with `cloudeko-schema-protoc`.
    Set the plugin output and the `migrations` option to the same directory:
 
    ```xml
@@ -91,9 +91,9 @@ The build runs protoc 4.36.2 through protobuf-maven-plugin 5.1.11, so you do not
        <protoc>4.36.2</protoc>
        <plugins>
          <plugin kind="jvm-maven">
-           <groupId>dev.horizon</groupId>
-           <artifactId>leadseal-protoc</artifactId>
-           <version>0.3.2-SNAPSHOT</version> <!-- x-release-please-version -->
+           <groupId>dev.cloudeko</groupId>
+           <artifactId>cloudeko-schema-protoc</artifactId>
+           <version>0.1.0-SNAPSHOT</version> <!-- x-release-please-version -->
            <options>migrations=${project.basedir}/src/main/resources/db/migration,dialect=postgresql</options>
            <outputDirectory>${project.basedir}/src/main/resources/db/migration</outputDirectory>
            <registerAsCompilationRoot>false</registerAsCompilationRoot>

@@ -1,20 +1,20 @@
 ---
-description: Every field of the type oneof of the leadseal column option, which sets the column type, its length and its default.
+description: Every field of the type oneof of the Cloudeko Schema column option, which sets the column type, its length and its default.
 content_type: reference
 ---
 
 # Column type options
 
-The `type` oneof of `(leadseal.v1.column)` sets the column type and its options.
+The `type` oneof of `(cloudeko.schema.v1.column)` sets the column type and its options.
 Without it, the type follows from the field type.
 Refer to [Column types](column-types.md).
 
 ```proto
-string id = 1 [(leadseal.v1.column) = {primary_key: true, uuid: {default_random: true}}];
-string price = 2 [(leadseal.v1.column).decimal = {precision: 12, scale: 2}];
+string id = 1 [(cloudeko.schema.v1.column) = {primary_key: true, uuid: {default_random: true}}];
+string price = 2 [(cloudeko.schema.v1.column).decimal = {precision: 12, scale: 2}];
 ```
 
-## `(leadseal.v1.column).type`
+## `(cloudeko.schema.v1.column).type`
 
 Set one field of the `type` oneof to choose the column type and its options.
 A field can only have a type that holds all its values.

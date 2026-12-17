@@ -1,0 +1,19 @@
+syntax = "proto3";
+
+package keys.v16;
+
+import "cloudeko/schema/v1/options.proto";
+
+message Customer {
+  option (cloudeko.schema.v1.table) = {name: "customers"};
+
+  int64 id = 1 [(cloudeko.schema.v1.column).primary_key = true];
+}
+
+message Order {
+  option (cloudeko.schema.v1.table) = {name: "orders"};
+
+  int64 id = 1 [(cloudeko.schema.v1.column).primary_key = true];
+  int64 customer_id = 2 [(cloudeko.schema.v1.column).foreign_key = {message: "keys.v16.Customer", name: "fk_orders_customer"}];
+  int32 line = 3;
+}

@@ -1,11 +1,11 @@
 ---
-description: Apply leadseal migrations with Flyway by pointing a wildcard location at the SQL folders of one database.
+description: Apply Cloudeko Schema migrations with Flyway by pointing a wildcard location at the SQL folders of one database.
 content_type: how-to
 ---
 
 # Apply migrations with Flyway
 
-Each leadseal migration has one folder of SQL for each database.
+Each Cloudeko Schema migration has one folder of SQL for each database.
 Flyway finds the files of one database with a wildcard location.
 Another migration tool works too, if it runs the files in version order.
 
@@ -60,7 +60,7 @@ spring.flyway.locations=filesystem:db/migration/**/postgresql
 ## Run a script outside a transaction
 
 Some SQLite migrations must run outside a transaction.
-Leadseal writes a Flyway script configuration file next to such a script, such as `V20261014081951.sql.conf`:
+Cloudeko Schema writes a Flyway script configuration file next to such a script, such as `V20261014081951.sql.conf`:
 
 ```properties
 executeInTransaction=false

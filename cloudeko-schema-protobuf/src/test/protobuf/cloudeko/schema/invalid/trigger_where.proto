@@ -1,0 +1,27 @@
+syntax = "proto3";
+
+package cloudeko.schema.invalid;
+
+import "cloudeko/schema/v1/options.proto";
+
+option java_multiple_files = true;
+option java_package = "dev.cloudeko.schema.protobuf.invalid.where";
+
+message TriggerWhere {
+  option (cloudeko.schema.v1.table) = {
+    trigger: {
+      name: "touch"
+      on: [EVENT_INSERT]
+      actions: [{update: {message: "cloudeko.schema.invalid.WhereTarget", set: [{key: "count" value: "count + 1"}]}}]
+    }
+  };
+
+  int64 id = 1 [(cloudeko.schema.v1.column).primary_key = true];
+}
+
+message WhereTarget {
+  option (cloudeko.schema.v1.table) = {};
+
+  int64 id = 1 [(cloudeko.schema.v1.column).primary_key = true];
+  int64 count = 2;
+}

@@ -1,15 +1,15 @@
 ---
-description: Every field of the leadseal (leadseal.v1.column) protobuf option, which sets how a field of a table message maps to its column.
+description: Every field of the Cloudeko Schema (cloudeko.schema.v1.column) protobuf option, which sets how a field of a table message maps to its column.
 content_type: reference
 ---
 
 # Column options
 
 A field of a table message is a column.
-The `(leadseal.v1.column)` option sets its name, key, indexes and foreign key.
+The `(cloudeko.schema.v1.column)` option sets its name, key, indexes and foreign key.
 To set its type, refer to [Column type options](column-type-options.md).
 
-## `(leadseal.v1.column)`
+## `(cloudeko.schema.v1.column)`
 
 A field option of type `ColumnOptions`.
 Each field of a table message is a column, unless `ignore` is set.

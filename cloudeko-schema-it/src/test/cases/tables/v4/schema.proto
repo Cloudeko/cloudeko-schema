@@ -1,0 +1,6 @@
+syntax = "proto3";
+
+package tables.v4;
+
+import "cloudeko/schema/v1/options.proto";
+

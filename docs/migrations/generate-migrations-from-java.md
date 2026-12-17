@@ -1,5 +1,5 @@
 ---
-description: Build a leadseal Schema in Java and write its migrations with MigrationDirectory, without protoc.
+description: Build a Cloudeko Schema Schema in Java and write its migrations with MigrationDirectory, without protoc.
 content_type: how-to
 ---
 
@@ -11,18 +11,18 @@ Use it when your tables are not protobuf messages, or when your own tool writes 
 ## Steps
 
 1. Add the dialect module of each database.
-   Each one brings `leadseal-dialect`:
+   Each one brings `cloudeko-schema-dialect`:
 
    ```xml
    <dependency>
-     <groupId>dev.horizon</groupId>
-     <artifactId>leadseal-dialect-postgres</artifactId>
-     <version>0.3.2-SNAPSHOT</version> <!-- x-release-please-version -->
+     <groupId>dev.cloudeko</groupId>
+     <artifactId>cloudeko-schema-dialect-postgres</artifactId>
+     <version>0.1.0-SNAPSHOT</version> <!-- x-release-please-version -->
    </dependency>
    ```
 
 2. Build the columns.
-   Give each column a stable id, because leadseal matches columns by id:
+   Give each column a stable id, because Cloudeko Schema matches columns by id:
 
    ```java
    Column id = Column.of("1", "id", new IntegerType(IntegerType.Size.INT64), NotNull.INSTANCE, Identity.INSTANCE);
@@ -72,7 +72,7 @@ COMMENT ON TABLE "sales"."orders" IS 'The orders of the shop.';
 
 ## Read protobuf files
 
-To read table messages in Java, add `leadseal-protobuf` and use `ProtoSchema`:
+To read table messages in Java, add `cloudeko-schema-protobuf` and use `ProtoSchema`:
 
 ```java
 Schema schema = new ProtoSchema().read(List.of(Shop.getDescriptor()));
