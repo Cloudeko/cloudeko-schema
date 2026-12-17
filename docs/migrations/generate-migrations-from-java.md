@@ -17,7 +17,7 @@ Use it when your tables are not protobuf messages, or when your own tool writes 
    <dependency>
      <groupId>dev.cloudeko</groupId>
      <artifactId>cloudeko-schema-dialect-postgres</artifactId>
-     <version>0.1.1</version> <!-- x-release-please-version -->
+     <version>0.1.2-SNAPSHOT</version> <!-- x-release-please-version -->
    </dependency>
    ```
 
