@@ -50,6 +50,17 @@
 
   <build>
     <plugins>
+      <!-- The shaded jar has no module-info.class, so Javadoc reads the module from target/classes before the jar is made. -->
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-javadoc-plugin</artifactId>
+        <executions>
+          <execution>
+            <id>check-javadoc</id>
+            <phase>prepare-package</phase>
+          </execution>
+        </executions>
+      </plugin>
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-shade-plugin</artifactId>

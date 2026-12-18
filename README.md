@@ -74,6 +74,12 @@ To test another server version, set its image with a system property:
 
 For example: `mvn verify -Dcloudeko.schema.test.mariadb.image=mariadb:11.4`.
 
+To test the oldest version of each server that Cloudeko Schema supports, run:
+
+```sh
+mvn verify -Poldest-databases
+```
+
 ## Resources
 
 Cloudeko Schema uses ideas and formats from these projects and documents:
