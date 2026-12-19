@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.3](https://github.com/Cloudeko/cloudeko-schema/compare/v0.1.2...v0.1.3) (2026-12-19)
+
+
+### Fixes
+
+* the migration tests start from an empty folder ([1684e07](https://github.com/Cloudeko/cloudeko-schema/commit/1684e07dc09e0cacaedf798cdf8d06146848ecd8))
+
 ## [0.1.2](https://github.com/Cloudeko/cloudeko-schema/compare/v0.1.1...v0.1.2) (2026-12-19)
 
 
