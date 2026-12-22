@@ -1,6 +1,5 @@
 {
   "$schema": "https://raw.githubusercontent.com/googleapis/release-please/main/schemas/config.json",
-  "bootstrap-sha": "8926bb8cd0f74bca39c7abf7898f0b8f1e5174a1",
   "release-type": "maven",
   "bump-minor-pre-major": true,
   "initial-version": "0.1.0",
@@ -13,18 +12,10 @@
     ".": {
       "changelog-path": "CHANGELOG.md",
       "extra-files": [
-        "cloudeko-schema-dialect/pom.xml",
-        "cloudeko-schema-dialect-postgres/pom.xml",
-        "cloudeko-schema-dialect-mariadb/pom.xml",
-        "cloudeko-schema-dialect-sqlserver/pom.xml",
-        "cloudeko-schema-dialect-sqlite/pom.xml",
-        "cloudeko-schema-protobuf/pom.xml",
-        "cloudeko-schema-protoc/pom.xml",
-        "cloudeko-schema-it/pom.xml",
+        "docs/dialects/write-a-dialect.md",
         "docs/get-started.md",
-        "docs/migrations/generate-migrations-with-protoc.md",
         "docs/migrations/generate-migrations-from-java.md",
-        "docs/dialects/write-a-dialect.md"
+        "docs/migrations/generate-migrations-with-protoc.md"
       ]
     }
   },
