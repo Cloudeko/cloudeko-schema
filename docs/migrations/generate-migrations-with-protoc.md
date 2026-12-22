@@ -24,7 +24,7 @@ To build the schema in Java instead, refer to [Generate migrations from Java](ge
    <dependency>
      <groupId>dev.cloudeko</groupId>
      <artifactId>cloudeko-schema-protobuf</artifactId>
-     <version>0.1.4-SNAPSHOT</version> <!-- x-release-please-version -->
+     <version>0.1.3</version> <!-- x-release-please-released-version -->
      <scope>provided</scope>
    </dependency>
    ```
@@ -43,7 +43,7 @@ To build the schema in Java instead, refer to [Generate migrations from Java](ge
          <plugin kind="jvm-maven">
            <groupId>dev.cloudeko</groupId>
            <artifactId>cloudeko-schema-protoc</artifactId>
-           <version>0.1.4-SNAPSHOT</version> <!-- x-release-please-version -->
+           <version>0.1.3</version> <!-- x-release-please-released-version -->
            <options>migrations=${project.basedir}/src/main/resources/db/migration,dialect=postgresql</options>
            <outputDirectory>${project.basedir}/src/main/resources/db/migration</outputDirectory>
            <registerAsCompilationRoot>false</registerAsCompilationRoot>

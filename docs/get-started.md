@@ -46,16 +46,16 @@ The build runs protoc 4.36.2 through protobuf-maven-plugin 5.1.11, so you do not
 
 3. Add `cloudeko-schema-protobuf`, which contains `cloudeko/schema/v1/options.proto`:
 
-   <!-- x-release-please-start-version -->
+   <!-- x-release-please-released-start-version -->
    ```xml
    <dependency>
      <groupId>dev.cloudeko</groupId>
      <artifactId>cloudeko-schema-protobuf</artifactId>
-     <version>0.1.4-SNAPSHOT</version>
+     <version>0.1.3</version>
      <scope>provided</scope>
    </dependency>
    ```
-   <!-- x-release-please-end -->
+   <!-- x-release-please-released-end -->
 
 ## 2. Mark a message as a table
 
@@ -93,7 +93,7 @@ The build runs protoc 4.36.2 through protobuf-maven-plugin 5.1.11, so you do not
          <plugin kind="jvm-maven">
            <groupId>dev.cloudeko</groupId>
            <artifactId>cloudeko-schema-protoc</artifactId>
-           <version>0.1.4-SNAPSHOT</version> <!-- x-release-please-version -->
+           <version>0.1.3</version> <!-- x-release-please-released-version -->
            <options>migrations=${project.basedir}/src/main/resources/db/migration,dialect=postgresql</options>
            <outputDirectory>${project.basedir}/src/main/resources/db/migration</outputDirectory>
            <registerAsCompilationRoot>false</registerAsCompilationRoot>
