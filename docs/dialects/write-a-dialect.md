@@ -22,12 +22,12 @@ Use this page to support a database that Cloudeko Schema has no module for.
    <dependency>
      <groupId>dev.cloudeko</groupId>
      <artifactId>cloudeko-schema-dialect</artifactId>
-     <version>0.1.3</version> <!-- x-release-please-released-version -->
+     <version>0.1.4</version> <!-- x-release-please-released-version -->
    </dependency>
    <dependency>
      <groupId>dev.cloudeko</groupId>
      <artifactId>cloudeko-schema-dialect</artifactId>
-     <version>0.1.3</version> <!-- x-release-please-released-version -->
+     <version>0.1.4</version> <!-- x-release-please-released-version -->
      <type>test-jar</type>
      <scope>test</scope>
    </dependency>
