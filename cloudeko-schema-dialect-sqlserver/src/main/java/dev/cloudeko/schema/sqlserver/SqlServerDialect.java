@@ -83,7 +83,7 @@ public final class SqlServerDialect implements Dialect {
       case DateType _ -> "DATE";
       case TimeType _ -> "TIME(6)";
       case JsonType _ -> NVARCHAR.sql(table, column);
-      case EnumType(_, _, EnumType.Storage storage) -> storage.select("NVARCHAR(" + ENUM_LENGTH + ")", "INT");
+      case EnumType(_, _, _, EnumType.Storage storage) -> storage.select("NVARCHAR(" + ENUM_LENGTH + ")", "INT");
     };
   }
 
@@ -101,7 +101,7 @@ public final class SqlServerDialect implements Dialect {
       case DateType _ -> string(value);
       case TimeType _ -> string(value);
       case JsonType _ -> string(value);
-      case EnumType(_, _, EnumType.Storage storage) -> storage.select(string(value), value);
+      case EnumType(_, _, _, EnumType.Storage storage) -> storage.select(string(value), value);
     };
   }
 

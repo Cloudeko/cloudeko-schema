@@ -1,6 +1,7 @@
 package dev.cloudeko.schema.protobuf.column;
 
 import com.google.protobuf.Descriptors.EnumDescriptor;
+import dev.cloudeko.schema.Namespace;
 import dev.cloudeko.schema.attribute.LiteralDefault;
 import dev.cloudeko.schema.type.EnumType;
 import dev.cloudeko.schema.type.IntegerType;
@@ -45,7 +46,7 @@ record EnumField(String field, EnumDescriptor values) implements FieldKind {
   }
 
   @Override
-  public Type columnType(Type type) {
+  public Type columnType(Type type, Namespace.Name namespace) {
     Map<Integer, EnumType.Value> canonical = new LinkedHashMap<>();
     values.getValues().forEach(value -> canonical.putIfAbsent(value.getNumber(), new EnumType.Value(value.getNumber(),
         value.getName())));
@@ -53,7 +54,7 @@ record EnumField(String field, EnumDescriptor values) implements FieldKind {
     String path = file.isEmpty() ? values.getFullName() : values.getFullName().substring(file.length() + 1);
     String name = Arrays.stream(path.split("\\.")).map(part -> new SnakeCase(part).value())
         .collect(Collectors.joining("_"));
-    return new EnumType(name, List.copyOf(canonical.values()),
+    return new EnumType(namespace, name, List.copyOf(canonical.values()),
         type instanceof IntegerType ? EnumType.Storage.NUMBER : EnumType.Storage.NAME);
   }
 }

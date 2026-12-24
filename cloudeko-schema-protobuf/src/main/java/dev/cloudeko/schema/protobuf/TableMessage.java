@@ -51,7 +51,7 @@ final class TableMessage {
     List<Column> columns = new ArrayList<>();
     List<TableAttribute> attributes = new ArrayList<>();
     for (ColumnField field : fields) {
-      columns.add(field.column(comments));
+      columns.add(field.column(comments, name.namespace()));
       attributes.addAll(field.attributes(this, catalog));
     }
     if (key.isEmpty()) {
@@ -81,7 +81,7 @@ final class TableMessage {
   }
 
   Table shape() {
-    return new Table(id, name.name(), fields.stream().map(field -> field.column(comments)).toList(),
+    return new Table(id, name.name(), fields.stream().map(field -> field.column(comments, name.namespace())).toList(),
         List.of(PrimaryKey.of(name.name(), primaryKey())));
   }
 

@@ -157,10 +157,10 @@ To rename the value, update the rows in a migration of your own first.
 --cloudeko-schema_out: Migration generation failed: The schema has two enums named order_state with other values. Give one of them another name.
 ```
 
-**Cause**: Two enums have the same path in their packages, such as `Order.State` in `shop.v1` and in `billing.v1`, but other values.
+**Cause**: Two enums have the same path in their packages, such as `Order.State` in `shop.v1` and in `billing.v1`, but other values, and their tables are in the same database schema.
 The columns of an enum share its name, and on PostgreSQL its type.
 
-**Fix**: Rename or move one of the enums, or give both the same values.
+**Fix**: Rename or move one of the enums, give both the same values, or put their tables in different database schemas with the `schema` option.
 
 **Verify**: The build writes no error.
 

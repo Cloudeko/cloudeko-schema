@@ -123,17 +123,17 @@ In `update` and `delete`, a field name reads the other table, and `new.<field>` 
 
 ## Generated names
 
-| Object                                             | Name                    |
-| -------------------------------------------------- | ----------------------- |
-| Primary key                                        | `pk_<table>`            |
-| Index                                              | `ix_<table>_<columns>`  |
-| Unique index                                       | `ux_<table>_<columns>`  |
-| Foreign key                                        | `fk_<table>_<columns>`  |
-| Check                                              | `ck_<table>_<hash>`     |
-| Enum check                                         | `ck_<table>_<column>`   |
-| Enum type, on PostgreSQL                           | `<enum>`                |
-| Default, on SQL Server                             | `df_<table>_<column>`   |
-| Trigger of a mutation                              | `tg_<table>_<mutation>` |
-| Trigger of the rewrites, on PostgreSQL and MariaDB | `rw_<table>`            |
+| Object                                               | Name                    |
+| ---------------------------------------------------- | ----------------------- |
+| Primary key                                          | `pk_<table>`            |
+| Index                                                | `ix_<table>_<columns>`  |
+| Unique index                                         | `ux_<table>_<columns>`  |
+| Foreign key                                          | `fk_<table>_<columns>`  |
+| Check                                                | `ck_<table>_<hash>`     |
+| Enum check                                           | `ck_<table>_<column>`   |
+| Enum type, on PostgreSQL, in the schema of the table | `<enum>`                |
+| Default, on SQL Server                               | `df_<table>_<column>`   |
+| Trigger of a mutation                                | `tg_<table>_<mutation>` |
+| Trigger of the rewrites, on PostgreSQL and MariaDB   | `rw_<table>`            |
 
 A name longer than 63 characters is shortened, and ends with a hash of the full name.

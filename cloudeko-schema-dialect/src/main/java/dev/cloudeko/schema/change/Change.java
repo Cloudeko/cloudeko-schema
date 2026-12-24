@@ -32,6 +32,7 @@ import java.util.Optional;
     @JsonSubTypes.Type(value = DropTableAttribute.class, name = "drop_table_attribute"),
     @JsonSubTypes.Type(value = AlterTableAttribute.class, name = "alter_table_attribute"),
     @JsonSubTypes.Type(value = CreateEnumType.class, name = "create_enum_type"),
+    @JsonSubTypes.Type(value = MoveEnumType.class, name = "move_enum_type"),
     @JsonSubTypes.Type(value = AlterEnumType.class, name = "alter_enum_type"),
     @JsonSubTypes.Type(value = DropEnumType.class, name = "drop_enum_type")
 })
@@ -106,6 +107,8 @@ public sealed interface Change permits TableChange, TypeChange {
     RENAME_TABLES,
     /** Moves tables to other namespaces. */
     MOVE_TABLES,
+    /** Moves enum types to other namespaces, before a type with the old name is created. */
+    MOVE_TYPES,
     /** Drops generated columns, before the changes of the columns that they read. */
     DROP_GENERATED_COLUMNS,
     /** Creates enum types, before the tables and columns that use them. */

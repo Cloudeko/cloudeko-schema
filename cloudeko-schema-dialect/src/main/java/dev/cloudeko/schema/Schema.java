@@ -5,14 +5,13 @@ import dev.cloudeko.schema.change.AlterEnumType;
 import dev.cloudeko.schema.change.Change;
 import dev.cloudeko.schema.change.CreateEnumType;
 import dev.cloudeko.schema.change.DropEnumType;
+import dev.cloudeko.schema.change.MoveEnumType;
 import dev.cloudeko.schema.type.EnumType;
 import dev.cloudeko.schema.type.Type;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashSet;
-import java.util.LinkedHashMap;
 import java.util.List;
-import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Stream;
@@ -44,14 +43,13 @@ public record Schema(List<Namespace> namespaces) {
       Table table = table(name).orElseThrow();
       table.attributes().forEach(attribute -> attribute.validate(table, this));
     }
-    Map<String, List<EnumType.Value>> types = new LinkedHashMap<>();
-    for (EnumType type : columnTypes(EnumType.class).toList()) {
-      List<EnumType.Value> values = types.putIfAbsent(type.name(), type.values());
-      if (values != null && !values.equals(type.values())) {
+    List<EnumType> types = columnTypes(EnumType.class).toList();
+    for (EnumType type : types) {
+      if (types.stream().anyMatch(other -> other.hasNameOf(type) && !other.values().equals(type.values()))) {
         throw new InvalidSchemaException("The schema has two enums named " + type.name() + " with other values. Give"
             + " one of them another name.");
       }
-      if (names().stream().anyMatch(name -> name.name().equals(type.name()))) {
+      if (table(new TableName(type.namespace(), type.name())).isPresent()) {
         throw new InvalidSchemaException("The schema has the enum " + type.name() + " and a table with the same name."
             + " Give one of them another name.");
       }
@@ -131,7 +129,7 @@ public record Schema(List<Namespace> namespaces) {
    * Returns the enum types of the columns that store value names. A dialect with enum types, such as PostgreSQL,
    * creates a type of each of them, which the columns share.
    *
-   * @return the enums, each name once
+   * @return the enums, each name once in a namespace
    */
   public List<EnumType> enumTypes() {
     return columnTypes(EnumType.class).filter(type -> type.storage().select(true, false)).distinct().toList();
@@ -169,18 +167,27 @@ public record Schema(List<Namespace> namespaces) {
         changes.addAll(table.createChanges(name));
       }
     }
-    Map<String, EnumType> origins = new LinkedHashMap<>();
-    enumTypes().forEach(type -> origins.put(type.name(), type));
-    for (EnumType type : target.enumTypes()) {
-      EnumType origin = origins.remove(type.name());
-      if (origin == null) {
-        changes.add(new CreateEnumType(type));
-      } else if (!origin.equals(type)) {
-        changes.add(new AlterEnumType(origin, type));
-      }
+    List<EnumType> creations = new ArrayList<>(target.enumTypes());
+    for (EnumType type : enumTypes()) {
+      Optional<EnumType> targetType = transition.targetType(type);
+      changes.addAll(targetType.map(changed -> typeChanges(type, changed)).orElseGet(() -> List.of(new DropEnumType(
+          type))));
+      targetType.ifPresent(creations::remove);
     }
-    origins.values().forEach(type -> changes.add(new DropEnumType(type)));
+    creations.forEach(type -> changes.add(new CreateEnumType(type)));
     changes.sort(Comparator.comparing(Change::phase));
     return List.copyOf(changes);
+  }
+
+  private List<Change> typeChanges(EnumType origin, EnumType target) {
+    List<Change> changes = new ArrayList<>();
+    EnumType moved = origin.inNamespace(target.namespace());
+    if (!origin.hasNameOf(moved)) {
+      changes.add(new MoveEnumType(origin, target.namespace()));
+    }
+    if (!moved.equals(target)) {
+      changes.add(new AlterEnumType(moved, target));
+    }
+    return changes;
   }
 }

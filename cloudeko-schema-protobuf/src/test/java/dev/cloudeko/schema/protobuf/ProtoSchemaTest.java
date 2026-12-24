@@ -10,6 +10,7 @@ import com.google.protobuf.Descriptors.DescriptorValidationException;
 import com.google.protobuf.Descriptors.FileDescriptor;
 import dev.cloudeko.schema.Column;
 import dev.cloudeko.schema.InvalidSchemaException;
+import dev.cloudeko.schema.Namespace;
 import dev.cloudeko.schema.Schema;
 import dev.cloudeko.schema.Table;
 import dev.cloudeko.schema.TableName;
@@ -81,6 +82,8 @@ class ProtoSchemaTest {
       new EnumType.Value(1, "METHOD_CARD"), new EnumType.Value(2, "METHOD_CASH"));
   private static final EnumType STATE = new EnumType("order_line_state", List.of(new EnumType.Value(0,
       "STATE_UNSPECIFIED"), new EnumType.Value(1, "STATE_OPEN")), EnumType.Storage.NAME);
+
+  private static final Namespace.Name BILLING = Namespace.Name.of("billing");
 
   private static Table table(TableName name) {
     return SCHEMA.table(name).orElseThrow();
@@ -195,11 +198,11 @@ class ProtoSchemaTest {
         arguments(Column.of("2", "amount", new DecimalType(12, 2), NOT_NULL, new LiteralDefault("0"))),
         arguments(Column.of("3", "paid", new TimestampType(), NOT_NULL, new NowDefault())),
         arguments(Column.of("4", "day", new DateType())),
-        arguments(Column.of("5", "method", new EnumType("payment_method", METHODS, EnumType.Storage.NUMBER), NOT_NULL,
+        arguments(Column.of("5", "method", new EnumType(BILLING, "payment_method", METHODS, EnumType.Storage.NUMBER), NOT_NULL,
             new LiteralDefault("1"))),
         arguments(Column.of("6", "reference", TextType.of(40), NOT_NULL, new Collation("postgresql", "C"))),
         arguments(Column.of("9", "token", new UuidType(), NOT_NULL, new RandomUuidDefault())),
-        arguments(Column.of("10", "fallback", new EnumType("payment_method", METHODS, EnumType.Storage.NAME),
+        arguments(Column.of("10", "fallback", new EnumType(BILLING, "payment_method", METHODS, EnumType.Storage.NAME),
             NOT_NULL, new LiteralDefault("METHOD_CASH"))),
         arguments(Column.of("11", "rate", new FloatType(FloatType.Size.FLOAT64), NOT_NULL,
             new LiteralDefault("1.5"))),
@@ -252,9 +255,9 @@ class ProtoSchemaTest {
   }
 
   @Test
-  @DisplayName("Names each enum by its path in the package, and gives each number once, by its first name")
+  @DisplayName("Names each enum by its path in the package, in the schema of its table, and gives each number once, by its first name")
   void readEnumTypes() {
-    assertThat(SCHEMA.enumTypes()).containsExactly(STATE, new EnumType("payment_method", METHODS,
+    assertThat(SCHEMA.enumTypes()).containsExactly(STATE, new EnumType(BILLING, "payment_method", METHODS,
         EnumType.Storage.NAME));
   }
 

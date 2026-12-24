@@ -1,0 +1,32 @@
+syntax = "proto3";
+
+package schemas.v11;
+
+import "cloudeko/schema/v1/options.proto";
+
+enum State {
+  ACTIVE = 0;
+  PAUSED = 2;
+  ARCHIVED = 1;
+}
+
+message AlarmProject {
+  option (cloudeko.schema.v1.table) = {
+    name: "projects"
+    check: {expression: "id > 0 OR state = 'ACTIVE'"}
+  };
+
+  int64 id = 1 [(cloudeko.schema.v1.column).primary_key = true];
+  State state = 2;
+}
+
+message ConfigProject {
+  option (cloudeko.schema.v1.table) = {
+    name: "projects"
+    schema: "monitor"
+    check: {expression: "id > 0 OR state = 'ACTIVE'"}
+  };
+
+  int64 id = 1 [(cloudeko.schema.v1.column).primary_key = true];
+  State state = 2;
+}

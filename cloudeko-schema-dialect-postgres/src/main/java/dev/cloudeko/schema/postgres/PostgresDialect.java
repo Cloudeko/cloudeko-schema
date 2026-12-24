@@ -3,6 +3,7 @@ package dev.cloudeko.schema.postgres;
 import dev.cloudeko.schema.Column;
 import dev.cloudeko.schema.Dialect;
 import dev.cloudeko.schema.Table;
+import dev.cloudeko.schema.TableName;
 import dev.cloudeko.schema.attribute.Check;
 import dev.cloudeko.schema.command.Ddl;
 import dev.cloudeko.schema.type.BooleanType;
@@ -62,8 +63,18 @@ public final class PostgresDialect implements Dialect {
       case DateType _ -> "date";
       case TimeType _ -> "time";
       case JsonType _ -> "jsonb";
-      case EnumType(String name, _, EnumType.Storage storage) -> storage.select(quote(name), "integer");
+      case EnumType type -> type.storage().select(typeName(type), "integer");
     };
+  }
+
+  /**
+   * Gives the name of an enum type in a statement, with its schema unless it is in the default one.
+   *
+   * @param type the enum type
+   * @return the quoted name, such as {@code "billing"."payment_method"}
+   */
+  String typeName(EnumType type) {
+    return quote(new TableName(type.namespace(), type.name()));
   }
 
   @Override
@@ -80,7 +91,7 @@ public final class PostgresDialect implements Dialect {
       case DateType _ -> string(value);
       case TimeType _ -> string(value);
       case JsonType _ -> string(value);
-      case EnumType(_, _, EnumType.Storage storage) -> storage.select(string(value), value);
+      case EnumType(_, _, _, EnumType.Storage storage) -> storage.select(string(value), value);
     };
   }
 
@@ -122,7 +133,7 @@ public final class PostgresDialect implements Dialect {
 
   @Override
   public Optional<Check> typeCheck(String table, String column, Type type) {
-    return type instanceof EnumType(_, _, EnumType.Storage storage)
+    return type instanceof EnumType(_, _, _, EnumType.Storage storage)
         ? storage.select(Optional.empty(), Dialect.super.typeCheck(table, column, type))
         : Optional.empty();
   }

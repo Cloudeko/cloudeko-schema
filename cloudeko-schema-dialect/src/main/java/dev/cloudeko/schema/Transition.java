@@ -1,5 +1,8 @@
 package dev.cloudeko.schema;
 
+import dev.cloudeko.schema.type.EnumType;
+import dev.cloudeko.schema.type.Type;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -17,6 +20,7 @@ public final class Transition {
   private final Schema target;
   private final Tables originTables;
   private final Tables targetTables;
+  private final Map<EnumType, EnumType> targetTypes = new HashMap<>();
 
   /**
    * Creates the migration from one schema to another.
@@ -29,6 +33,32 @@ public final class Transition {
     this.target = Objects.requireNonNull(target, "target");
     this.originTables = new Tables(origin);
     this.targetTables = new Tables(target);
+    matchTypes();
+  }
+
+  private void matchTypes() {
+    List<EnumType> origins = new ArrayList<>(origin.enumTypes());
+    List<EnumType> targets = new ArrayList<>(target.enumTypes());
+    for (EnumType type : origin.enumTypes()) {
+      targets.stream().filter(type::hasNameOf).findFirst().ifPresent(same -> {
+        targetTypes.put(type, same);
+        origins.remove(type);
+        targets.remove(same);
+      });
+    }
+    for (TableName name : origin.names()) {
+      Table table = originDefinition(name);
+      for (Column column : table.columns()) {
+        Optional<Type> moved = targetTables.table(table.id()).flatMap(targetTable -> targetTable.columnById(column
+            .id())).map(Column::type);
+        if (column.type() instanceof EnumType type && moved.orElse(null) instanceof EnumType targetType
+            && type.name().equals(targetType.name()) && origins.contains(type) && targets.contains(targetType)) {
+          targetTypes.put(type, targetType);
+          origins.remove(type);
+          targets.remove(targetType);
+        }
+      }
+    }
   }
 
   /**
@@ -47,6 +77,17 @@ public final class Transition {
    */
   public Schema target() {
     return target;
+  }
+
+  /**
+   * Returns what an enum type of the origin schema is in the target schema: the enum type with its namespace and name,
+   * or else the one with its name that a column of the type has now, because the table of the column moved.
+   *
+   * @param type the enum type of the origin schema
+   * @return the enum type of the target schema, or empty if the migration drops the type
+   */
+  public Optional<EnumType> targetType(EnumType type) {
+    return Optional.ofNullable(targetTypes.get(type));
   }
 
   /**

@@ -58,7 +58,10 @@ It stores the value names, or the value numbers with the `integer` type option.
 An enum with aliases, that is `option allow_alias = true`, gives each number once, under its first name.
 
 Each enum has a name: its path in its package, in snake case, such as `order_line_state` for `OrderLine.State`.
-Two enums in a schema cannot have the same name and other values, and an enum cannot have the name of a table.
+An enum belongs to the database schema of the table that uses it, so tables in two database schemas can have enums with
+the same name and other values.
+In one database schema, two enums cannot have the same name and other values, and an enum cannot have the name of a
+table.
 
 Each dialect writes an enum column its own way:
 
@@ -69,7 +72,9 @@ Each dialect writes an enum column its own way:
 | SQL Server | `NVARCHAR(63)` and the check `ck_<table>_<column>` | `INT` and the check `ck_<table>_<column>`     |
 | SQLite     | `TEXT` and the check `ck_<table>_<column>`         | `INTEGER` and the check `ck_<table>_<column>` |
 
-On PostgreSQL, the columns that store the names of an enum share its type.
+On PostgreSQL, the columns in one database schema that store the names of an enum share its type.
+The type is in the database schema of the table, such as `billing.payment_method`, and moves with the table when its
+`schema` option changes.
 A migration creates the type before the first column that uses it, and drops it after the last column stops using it.
 The names of an enum and of its values have at most 63 characters, which is the limit of PostgreSQL.
 

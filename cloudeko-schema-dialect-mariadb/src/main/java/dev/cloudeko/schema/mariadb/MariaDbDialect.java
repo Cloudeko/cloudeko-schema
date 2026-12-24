@@ -99,7 +99,7 @@ public final class MariaDbDialect implements Dialect {
       case DateType _ -> string(value);
       case TimeType _ -> string(value);
       case JsonType _ -> string(value);
-      case EnumType(_, _, EnumType.Storage storage) -> storage.select(string(value), value);
+      case EnumType(_, _, _, EnumType.Storage storage) -> storage.select(string(value), value);
     };
   }
 
@@ -143,7 +143,7 @@ public final class MariaDbDialect implements Dialect {
 
   @Override
   public Optional<Check> typeCheck(String table, String column, Type type) {
-    return type instanceof EnumType(_, _, EnumType.Storage storage)
+    return type instanceof EnumType(_, _, _, EnumType.Storage storage)
         ? storage.select(Optional.empty(), Dialect.super.typeCheck(table, column, type))
         : Optional.empty();
   }

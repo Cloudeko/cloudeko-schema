@@ -3,6 +3,7 @@ package dev.cloudeko.schema.protobuf;
 import com.google.protobuf.Descriptors.FieldDescriptor;
 import dev.cloudeko.schema.Column;
 import dev.cloudeko.schema.InvalidSchemaException;
+import dev.cloudeko.schema.Namespace;
 import dev.cloudeko.schema.attribute.Check;
 import dev.cloudeko.schema.attribute.ColumnAttribute;
 import dev.cloudeko.schema.attribute.Comment;
@@ -58,14 +59,14 @@ final class ColumnField {
     return options.getPrimaryKey();
   }
 
-  Column column(SourceComments comments) {
+  Column column(SourceComments comments, Namespace.Name namespace) {
     List<ColumnAttribute> attributes = new ArrayList<>(type.attributes(kind));
     Type option = type.type(kind);
     if (!kind.holds(option)) {
       throw new InvalidSchemaException("The field " + field.getFullName() + " cannot have the column type " + option
           + ", because its values are " + kind.natural() + ".");
     }
-    Type columnType = kind.columnType(option);
+    Type columnType = kind.columnType(option, namespace);
     if (!nullable()) {
       attributes.addFirst(NotNull.INSTANCE);
     }

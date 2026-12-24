@@ -1,5 +1,6 @@
 package dev.cloudeko.schema.command;
 
+import dev.cloudeko.schema.Namespace;
 import dev.cloudeko.schema.Transition;
 import dev.cloudeko.schema.UnsupportedChangeException;
 import dev.cloudeko.schema.type.EnumType;
@@ -26,6 +27,17 @@ public interface TypeDdl {
    * @return the commands. The default gives none.
    */
   default List<Command> createType(EnumType type) {
+    return List.of();
+  }
+
+  /**
+   * Gives the commands that move an enum type to another namespace.
+   *
+   * @param type the enum type in its old namespace
+   * @param namespace the new namespace
+   * @return the commands. The default gives none.
+   */
+  default List<Command> moveType(EnumType type, Namespace.Name namespace) {
     return List.of();
   }
 

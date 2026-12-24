@@ -101,7 +101,7 @@ public record IntegerType(Size size) implements NumberType {
   public boolean isAssignableFrom(Type origin) {
     return switch (origin) {
       case IntegerType(Size other) -> size.holds(other);
-      case EnumType(_, _, EnumType.Storage storage) -> storage.select(false, size.holds(Size.INT32));
+      case EnumType(_, _, _, EnumType.Storage storage) -> storage.select(false, size.holds(Size.INT32));
       default -> false;
     };
   }

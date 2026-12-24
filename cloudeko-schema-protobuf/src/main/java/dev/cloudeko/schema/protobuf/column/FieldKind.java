@@ -1,6 +1,7 @@
 package dev.cloudeko.schema.protobuf.column;
 
 import com.google.protobuf.Descriptors.FieldDescriptor;
+import dev.cloudeko.schema.Namespace;
 import dev.cloudeko.schema.attribute.LiteralDefault;
 import dev.cloudeko.schema.type.BooleanType;
 import dev.cloudeko.schema.type.BytesType;
@@ -65,7 +66,7 @@ public sealed interface FieldKind permits ValueField, EnumField, DecimalField {
     return literal(value);
   }
 
-  default Type columnType(Type type) {
+  default Type columnType(Type type, Namespace.Name namespace) {
     return type;
   }
 }

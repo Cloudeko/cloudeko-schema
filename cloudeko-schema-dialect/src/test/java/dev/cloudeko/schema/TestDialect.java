@@ -76,7 +76,7 @@ final class TestDialect implements Dialect {
       case DateType _ -> "DATE";
       case TimeType _ -> "TIME";
       case JsonType _ -> "JSON";
-      case EnumType(_, _, EnumType.Storage storage) -> storage.select("TEXT", "INT");
+      case EnumType(_, _, _, EnumType.Storage storage) -> storage.select("TEXT", "INT");
     };
   }
 
@@ -84,7 +84,7 @@ final class TestDialect implements Dialect {
   public String literal(Type type, String value) {
     return switch (type) {
       case TextType _ -> string(value);
-      case EnumType(_, _, EnumType.Storage storage) -> storage.select(string(value), value);
+      case EnumType(_, _, _, EnumType.Storage storage) -> storage.select(string(value), value);
       case BooleanType _,NumberType _,BytesType _,UuidType _,TemporalType _,JsonType _ -> value;
     };
   }

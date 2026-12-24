@@ -1,5 +1,6 @@
 package dev.cloudeko.schema.postgres;
 
+import dev.cloudeko.schema.Column;
 import dev.cloudeko.schema.Dialect;
 import dev.cloudeko.schema.ScriptWriter;
 import dev.cloudeko.schema.TableName;
@@ -19,14 +20,14 @@ record PostgresColumnDdl(Ddl ddl) implements ColumnDdl {
 
   @Override
   public List<Command> alterColumnType(ColumnTransition column) {
-    if (ddl.dialect().type(column.table().origin().orElseThrow(), column.origin().orElseThrow()).equals(type(column))) {
+    if (keepsType(column)) {
       return List.of();
     }
     Optional<Default> value = column.definition().attribute(Default.class);
     List<Command> all = new ArrayList<>();
     value.ifPresent(_ -> all.addAll(dropDefault(column)));
     String type = type(column);
-    String text = column.origin().orElseThrow().type() instanceof EnumType(_, _, EnumType.Storage storage)
+    String text = column.origin().orElseThrow().type() instanceof EnumType(_, _, _, EnumType.Storage storage)
         ? storage.select("::text", "")
         : "";
     all.add(new AlterColumn(column.table().name(), column.name(), "TYPE " + type + collation(column) + " USING "
@@ -49,6 +50,15 @@ record PostgresColumnDdl(Ddl ddl) implements ColumnDdl {
     }
     return List.of(new AlterColumn(column.table().name(), column.name(), "TYPE " + type(column)
         + collation(column)));
+  }
+
+  /** Tells if the column has the target type already, also when it is an enum type that the migration changes itself. */
+  private boolean keepsType(ColumnTransition column) {
+    Column origin = column.origin().orElseThrow();
+    if (origin.type() instanceof EnumType type && type.storage().select(true, false)) {
+      return column.table().transition().targetType(type).filter(column.definition().type()::equals).isPresent();
+    }
+    return ddl.dialect().type(column.table().origin().orElseThrow(), origin).equals(type(column));
   }
 
   private String type(ColumnTransition column) {
