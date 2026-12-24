@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.5](https://github.com/Cloudeko/cloudeko-schema/compare/v0.1.4...v0.1.5) (2026-12-24)
+
+
+### Fixes
+
+* a native image can read and write the history of migrations ([eb7a8fa](https://github.com/Cloudeko/cloudeko-schema/commit/eb7a8faef5aff049b83833308bc0841bcb6babab))
+
 ## [0.1.4](https://github.com/Cloudeko/cloudeko-schema/compare/v0.1.3...v0.1.4) (2026-12-24)
 
 
