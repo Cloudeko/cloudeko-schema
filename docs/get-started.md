@@ -51,7 +51,7 @@ The build runs protoc 4.36.2 through protobuf-maven-plugin 5.1.11, so you do not
    <dependency>
      <groupId>dev.cloudeko</groupId>
      <artifactId>cloudeko-schema-protobuf</artifactId>
-     <version>0.1.3</version>
+     <version>0.1.4</version>
      <scope>provided</scope>
    </dependency>
    ```
@@ -93,7 +93,7 @@ The build runs protoc 4.36.2 through protobuf-maven-plugin 5.1.11, so you do not
          <plugin kind="jvm-maven">
            <groupId>dev.cloudeko</groupId>
            <artifactId>cloudeko-schema-protoc</artifactId>
-           <version>0.1.3</version> <!-- x-release-please-released-version -->
+           <version>0.1.4</version> <!-- x-release-please-released-version -->
            <options>migrations=${project.basedir}/src/main/resources/db/migration,dialect=postgresql</options>
            <outputDirectory>${project.basedir}/src/main/resources/db/migration</outputDirectory>
            <registerAsCompilationRoot>false</registerAsCompilationRoot>
